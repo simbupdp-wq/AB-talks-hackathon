@@ -1,0 +1,72 @@
+/* Layout — shared page shell */
+
+.layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+.layout-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-surface-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.layout-logo {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.layout-logo span {
+  color: var(--color-accent);
+}
+
+.layout-nav {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.layout-nav a {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.layout-nav a:hover,
+.layout-nav a.active {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+/* ---- Main Content ---- */
+.layout-main {
+  flex: 1;
+  padding: var(--space-md);
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+}
+
+/* ---- Footer ---- */
+.layout-footer {
+  padding: var(--space-md);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  border-top: 1px solid var(--color-surface-border);
+}

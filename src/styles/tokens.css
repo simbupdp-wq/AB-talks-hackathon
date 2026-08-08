@@ -1,0 +1,79 @@
+/* ============================================
+   ABTalks Design Tokens
+   ============================================
+   Import this file in any component CSS:
+     @import '../../styles/tokens.css';
+   
+   Then use variables like:
+     background: var(--color-surface);
+     padding: var(--space-md);
+   ============================================ */
+
+:root {
+  /* ---- Colors ---- */
+  --color-primary: #6C63FF;
+  --color-primary-light: #A5A0FF;
+  --color-primary-dark: #4B44CC;
+  --color-accent: #FF6584;
+  --color-accent-light: #FF8FA5;
+
+  --color-bg: #0F0F1A;
+  --color-surface: #1A1A2E;
+  --color-surface-hover: #25253E;
+  --color-surface-border: #2A2A45;
+
+  --color-text: #EAEAEA;
+  --color-text-muted: #8888AA;
+  --color-text-inverse: #0F0F1A;
+
+  --color-success: #00C48C;
+  --color-success-light: #33D4A5;
+  --color-warning: #FFB800;
+  --color-warning-light: #FFCB44;
+  --color-danger: #FF4D4D;
+  --color-danger-light: #FF7A7A;
+
+  /* ---- Typography ---- */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-size-xs: 0.75rem;   /* 12px */
+  --font-size-sm: 0.875rem;  /* 14px */
+  --font-size-md: 1rem;      /* 16px */
+  --font-size-lg: 1.25rem;   /* 20px */
+  --font-size-xl: 1.5rem;    /* 24px */
+  --font-size-2xl: 2rem;     /* 32px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ---- Spacing ---- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* ---- Border Radius ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* ---- Transitions ---- */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+
+  /* ---- Shadows ---- */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-glow-primary: 0 0 20px rgba(108, 99, 255, 0.3);
+  --shadow-glow-accent: 0 0 20px rgba(255, 101, 132, 0.3);
+}
