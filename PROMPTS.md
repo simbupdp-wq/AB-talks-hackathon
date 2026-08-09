@@ -424,7 +424,7 @@ Perform a comprehensive final polish pass to align Landing Page, Dashboard, and 
 - Removed the layout footer.
 
 **Dashboard Streak Card:**
-- Redesigned from a single centered streak number to a two-column card showing Current Streak (5 🔥) and Longest Streak (7 🏆) side by side, matching the reference image.
+- Redesigned from a single centered streak number to a two-column card. At this intermediate stage, the Dashboard displayed Current Streak: 5 and Longest Streak: 7. This was subsequently corrected in the final data synchronization pass to Current Streak: 4 because Day 8 was missed and Days 9–12 form the current 4-day consecutive streak.
 
 **Micro-Interactions (Global):**
 - Applied `transform: translateY(-2px)` + shadow on hover to Landing benefit cards, journey cards, step items, challenge preview, and Dashboard/DayChallenge cards.
@@ -462,11 +462,66 @@ Final UI polish pass. Do NOT redesign the app. Make only targeted corrections:
 
 4. **Content Safe-Area:** `layout-main` padding-bottom upgraded from `88px` to `max(96px, 64px + 16px + env(safe-area-inset-bottom))`. Bottom nav `bottom` position also uses `max(16px, 8px + env(safe-area-inset-bottom))` for iPhone home-bar support.
 
-5. **Build Verified:** `npm run build` — zero errors, 240ms.
+5. **Build Verified:**
+- `npm run build` completed successfully with zero errors after all changes.
 
 ### Development / Workflow Record
 
 - No Git commits, pushes, or merges performed.
 - All changes are local — user will review and handle Git independently.
 
+---
 
+## 22. Final Polish & Deployment Fix
+
+### AI Instruction
+
+Complete the final documentation and deployment polish pass for the ABTalks platform.
+
+**A. Final UI Polish & Micro-Interactions:**
+- Unified hover and touch micro-interactions (`0.18s ease`) across cards, buttons, timeline steps, and benefit grids.
+- Added smooth card hover lift (`translateY(-2px)`) with subtle shadow enhancement.
+- Removed click-induced outline/underline flashes on buttons and links using `:focus-visible` styling.
+- Upgraded Day 12 checklist goals with custom-styled checkboxes, CSS checkmark indicators, and keyboard focus states.
+- Enhanced responsive mobile layout handling across target viewports (375px, 390px, 430px) with `@media (prefers-reduced-motion)` animation guards.
+
+**B. Shared Bottom Navigation:**
+- Fixed bottom navigation bar containing **Home**, **Dashboard**, and **Challenge**.
+- Feature inline SVG vector line icons and soft rounded active pill indicator with a smooth 200ms ease-out background fade and subtle icon pop animation.
+- Layout shell main content container uses `padding-bottom: max(96px, calc(64px + 16px + env(safe-area-inset-bottom)))` to guarantee bottom navigation never obstructs content, including on iOS devices with home indicators.
+- Removed outdated top-right navigation header and footer in alignment with the mobile-first app direction.
+
+**C. Data Synchronization:**
+- Centralized all platform state in `src/data/mockData.js` as the single canonical source of truth for Landing, Dashboard, and Day 12.
+- Synchronized values across all routes:
+  - **Current Day:** 12
+  - **Current Challenge:** "Build a REST API"
+  - **Progress:** 12 / 60 days completed (20%)
+  - **Current Streak:** 4 days (Days 9–12 consecutive run following missed Day 8)
+  - **Longest Streak:** 7 days (Days 1–7 consecutive run prior to missed Day 8)
+  - **Missed Day:** Day 8 ("Git & GitHub Deep Dive")
+
+**D. Day 12 Content Synchronization:**
+- Challenge title ("Build a REST API") and description synchronized across `/`, `/dashboard`, and `/day/12`.
+- Goals checklist items and learning resource links (MDN, Express Guide, Crash Course, Postman Docs) dynamically configured for the REST API challenge.
+- Configured resource links with `target="_blank" rel="noopener noreferrer"` and click event handlers to prevent scroll jump behavior.
+
+**E. Final Vercel Deployment SPA Routing Fix:**
+- Created `vercel.json` in the root directory configured with SPA route rewrites:
+  ```json
+  {
+    "rewrites": [
+      {
+        "source": "/(.*)",
+        "destination": "/index.html"
+      }
+    ]
+  }
+  ```
+- Solves Vercel 404 error on direct browser URL access or page refreshes on nested React Router routes (`/dashboard`, `/day/12`).
+- Deployment fix was strictly configuration-only; zero application source code or UI logic was modified.
+
+**F. Final Verification:**
+- Verified production build via `npm run build` with zero errors.
+- Verified all client routes (`/`, `/dashboard`, `/day/12`) load and render correctly.
+- Confirmed responsive layout stability across 375px, 390px, 430px mobile viewports and desktop displays.
