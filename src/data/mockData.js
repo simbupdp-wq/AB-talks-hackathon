@@ -58,8 +58,8 @@ export const challengeConfig = {
 
 // ---- Streak Data ----
 export const streakData = {
-  currentStreak: 5,
-  longestStreak: 12,
+  currentStreak: 4,
+  longestStreak: 7,       // Days 1-7 before the missed Day 8
   lastActiveDate: "2026-08-08",
   totalActiveDays: 34,
 };
@@ -159,9 +159,9 @@ function generateDays() {
           "Add multi-page navigation to your React app. Implement nested routes and URL parameters.",
       },
       12: {
-        title: "Forms & Validation",
+        title: "Build a REST API",
         description:
-          "Build a registration form with client-side validation, error messages, and accessible labels.",
+          "Build a REST API with clean routes, validation, and error handling. Push your work to GitHub and share your progress.",
       },
       13: {
         title: "Styling in React",
@@ -260,10 +260,12 @@ export const achievements = [
 ];
 
 // ---- Quick Stats (derived, but useful) ----
+// completedDays = currentDay = 12  (progress counted by current day position in the challenge)
+// completionPercentage = currentDay / totalDays = 12/60 = 20%
 export const stats = {
-  completedDays: 10,
+  completedDays: 12,
   missedDays: 1,
   currentDay: 12,
-  completionPercentage: Math.round((10 / 60) * 100),
-  remainingDays: 49,
+  completionPercentage: Math.round((12 / 60) * 100), // 20%
+  remainingDays: 48,
 };

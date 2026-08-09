@@ -5,9 +5,10 @@ import './Dashboard.css';
 
 function Dashboard() {
   const todayChallenge = days.find(d => d.status === 'today');
-  const hasMissedDay = days.some(d => d.status === 'missed');
+  const missedDay = days.find(d => d.status === 'missed');
+  const hasMissedDay = !!missedDay;
   const currentDay = stats.currentDay;
-  const percentage = Math.round((currentDay / challengeConfig.totalDays) * 100);
+  const percentage = stats.completionPercentage; // 20% = 12/60
   
   return (
     <Layout>
@@ -23,22 +24,27 @@ function Dashboard() {
 
         {/* 2. STREAK CARD */}
         <div className="dash-card dash-streak">
-          <div className="dash-streak-icon">🔥</div>
-          <div className="dash-streak-number">{streakData.currentStreak}</div>
-          <div className="dash-streak-label">day streak</div>
-          <p className="dash-streak-msg">Keep the momentum going!</p>
-          <div className="dash-streak-meta">
-            <span>Best: {streakData.longestStreak} days</span>
+          <div className="dash-streak-row">
+            <div className="dash-streak-block">
+              <span className="dash-streak-emoji">🔥</span>
+              <span className="dash-streak-number">{streakData.currentStreak}</span>
+              <span className="dash-streak-sub-label">Current Streak</span>
+            </div>
+            <div className="dash-streak-block">
+              <span className="dash-streak-emoji">🏆</span>
+              <span className="dash-streak-number">{streakData.longestStreak}</span>
+              <span className="dash-streak-sub-label">Longest Streak</span>
+            </div>
           </div>
         </div>
 
         {/* 3. MISSED DAY RECOVERY (if applicable) */}
-        {hasMissedDay && (
+        {hasMissedDay && missedDay && (
           <div className="dash-card dash-missed">
             <div className="dash-missed-icon">💛</div>
             <h3>You missed a day</h3>
-            <p>Your progress is still here. Every day is a fresh start.</p>
-            <Link to="/day/8" className="dash-btn-outline">Review Day 8 →</Link>
+            <p>Day {missedDay.dayNumber} ({missedDay.title}) — your progress is still here. Every day is a fresh start.</p>
+            <Link to={`/day/${missedDay.dayNumber}`} className="dash-btn-outline">Review Day {missedDay.dayNumber} →</Link>
           </div>
         )}
 
@@ -68,7 +74,7 @@ function Dashboard() {
             <div className="dash-progress-bar-fill" style={{ width: `${percentage}%` }} />
           </div>
           <div className="dash-progress-stats">
-            <span>{currentDay} / {challengeConfig.totalDays} days completed</span>
+            <span>{stats.completedDays} completed · Day {currentDay} of {challengeConfig.totalDays}</span>
             <span className="dash-progress-pct">{percentage}%</span>
           </div>
           {todayChallenge && (

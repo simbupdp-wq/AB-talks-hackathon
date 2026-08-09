@@ -96,12 +96,19 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 0.875rem;
-  transition: color 0.2s ease;
+  transition: color 0.18s ease;
+  outline: none;
 }
 
 .day-back:hover {
   color: var(--color-primary);
   text-decoration: none;
+}
+
+.day-back:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* ---- CARDS — identical to Dashboard .dash-card ---- */
@@ -110,12 +117,20 @@
   border-radius: 16px;
   padding: 20px;
   box-shadow: var(--shadow-md);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.day-card:hover {
+/* Only apply hover lift to non-form, non-checklist cards */
+.day-card:not(.day-proof):not(.day-checklist):not(.day-success):hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day-card, .day-card:hover {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ---- HERO ---- */
@@ -263,31 +278,68 @@
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  padding: 10px 0;
+  padding: 11px 0;
   border-bottom: 1px solid var(--color-bg);
-  transition: opacity 0.3s ease;
+  transition: opacity 0.2s ease;
+  user-select: none;
 }
 
 .day-check-item:last-child {
   border-bottom: none;
 }
 
-.day-check-item input[type=checkbox] {
+/* Hide native checkbox — replace with custom */
+.day-check-input {
+  appearance: none;
+  -webkit-appearance: none;
   width: 20px;
   height: 20px;
-  accent-color: var(--color-primary);
+  border: 2px solid #C5C0E8;
+  border-radius: 6px;
+  background: #fff;
   cursor: pointer;
   flex-shrink: 0;
-  transition: all 0.2s ease;
+  transition: background 0.18s ease, border-color 0.18s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
-.day-check-item span {
+.day-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.day-check-input:checked::after {
+  content: '';
+  display: block;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -5px;
+  margin-left: -3px;
+}
+
+.day-check-input:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.day-check-label {
   font-size: 0.9375rem;
   color: var(--color-text);
-  transition: all 0.3s ease;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+  line-height: 1.4;
 }
 
-.day-check-item.checked span {
+.day-check-item.checked .day-check-label {
   text-decoration: line-through;
   color: var(--color-text-muted);
 }
@@ -311,7 +363,9 @@
   font-weight: 600;
   font-size: 0.875rem;
   background-color: var(--color-surface);
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
+  outline: none;
+  cursor: pointer;
 }
 
 .day-resource-btn:hover {
@@ -319,6 +373,21 @@
   border-color: var(--color-primary);
   text-decoration: none;
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(108, 99, 255, 0.1);
+}
+
+.day-resource-btn:active {
+  transform: scale(0.97);
+}
+
+.day-resource-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* No underline on mouse click, only on keyboard focus */
+.day-resource-btn:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* ---- PROOF OF WORK FORM ---- */
@@ -404,7 +473,8 @@
   width: 100%;
   margin-top: 4px;
   text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.18s ease, transform 0.1s ease;
+  outline: none;
 }
 
 .day-submit-btn:hover {
@@ -415,6 +485,16 @@
 
 .day-submit-btn:active {
   transform: scale(0.98);
+}
+
+.day-submit-btn:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+/* Remove click-induced underline on links styled as buttons */
+.day-submit-btn:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* ---- SUCCESS STATE ---- */

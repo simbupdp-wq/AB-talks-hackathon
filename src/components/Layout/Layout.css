@@ -1,5 +1,6 @@
 /* Layout — shared page shell */
 
+/* ---- Base Layout ---- */
 .layout {
   min-height: 100vh;
   min-height: 100dvh;
@@ -7,14 +8,13 @@
   flex-direction: column;
 }
 
-/* ---- Header ---- */
+/* ---- Header: logo only ---- */
 .layout-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--space-md);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-surface-border);
+  padding: 12px 16px;
+  background: var(--color-surface, #fff);
+  border-bottom: 1px solid var(--color-surface-border, #e0dcf5);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -24,51 +24,199 @@
   display: flex;
   align-items: center;
   text-decoration: none;
+  outline: none;
+}
+
+.layout-logo:focus-visible {
+  outline: 2px solid #6C63FF;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .layout-logo-img {
-  height: 32px;
+  height: 28px;
   width: auto;
-  max-width: 150px;
+  max-width: 140px;
   object-fit: contain;
   display: block;
-}
-
-.layout-nav {
-  display: flex;
-  gap: var(--space-sm);
-}
-
-.layout-nav a {
-  color: var(--color-text-muted);
-  text-decoration: none;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  padding: var(--space-xs) var(--space-sm);
-  border-radius: var(--radius-sm);
-  transition: color var(--transition-fast), background var(--transition-fast);
-}
-
-.layout-nav a:hover,
-.layout-nav a.active {
-  color: var(--color-text);
-  background: var(--color-surface-hover);
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
 }
 
 /* ---- Main Content ---- */
 .layout-main {
   flex: 1;
-  padding: var(--space-md);
+  /*
+   * Bottom padding = fixed nav height (≈64px) + gap (16px) + safe-area inset.
+   * This ensures content is NEVER covered by the bottom nav on any device,
+   * including iPhones with a home bar.
+   */
+  padding-bottom: max(96px, calc(64px + 16px + env(safe-area-inset-bottom, 0px)));
   width: 100%;
   max-width: 430px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 
-/* ---- Footer ---- */
-.layout-footer {
-  padding: var(--space-md);
-  text-align: center;
-  color: var(--color-text-muted);
-  font-size: var(--font-size-xs);
-  border-top: 1px solid var(--color-surface-border);
+/* =============================
+   BOTTOM NAVIGATION
+   ============================= */
+.layout-bottom-nav {
+  position: fixed;
+  bottom: max(16px, calc(8px + env(safe-area-inset-bottom, 0px)));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 400px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow:
+    0 4px 24px rgba(108, 99, 255, 0.14),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 10px 8px;
+  z-index: 200;
+  /* Subtle border for definition */
+  border: 1px solid rgba(108, 99, 255, 0.08);
+}
+
+/* Each nav item */
+.layout-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #9B97C4;
+  /*
+   * Smooth active pill transition.
+   * background-color: 200ms so the soft pill fades in (no sudden flash)
+   * color: 150ms so icon/label colour follows slightly faster
+   * transform: 120ms for the click-press feel
+   */
+  transition:
+    background-color 200ms ease-out,
+    color 150ms ease-out,
+    transform 120ms ease-out;
+  min-width: 64px;
+  cursor: pointer;
+  outline: none;
+  flex: 1;
+  /* Hint GPU compositing for the background animation */
+  will-change: background-color;
+}
+
+.layout-nav-item:hover {
+  color: #6C63FF;
+  background-color: rgba(108, 99, 255, 0.06);
+}
+
+.layout-nav-item:focus-visible {
+  outline: 2px solid #6C63FF;
+  outline-offset: 2px;
+}
+
+.layout-nav-item:active {
+  transform: scale(0.93);
+}
+
+/* Active state — soft rounded pill, smooth fade-in */
+.layout-nav-item.active {
+  color: #6C63FF;
+  background-color: rgba(108, 99, 255, 0.1);
+}
+
+/* Active icon gets a tiny vertical 'pop' on route change */
+.layout-nav-item.active .layout-nav-icon {
+  animation: nav-icon-pop 200ms ease-out;
+}
+
+@keyframes nav-icon-pop {
+  0%   { transform: scaleY(0.85); }
+  60%  { transform: scaleY(1.08); }
+  100% { transform: scaleY(1.0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layout-nav-item.active .layout-nav-icon {
+    animation: none;
+  }
+}
+
+/* Icon wrapper */
+.layout-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.layout-nav-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Label */
+.layout-nav-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .layout-nav-item,
+  .layout-nav-item:active {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ---- Desktop/Tablet: adjust bottom nav position ---- */
+@media (min-width: 600px) {
+  .layout-bottom-nav {
+    max-width: 380px;
+    bottom: 20px;
+  }
+
+  .layout-main {
+    max-width: 480px;
+    padding-bottom: 96px;
+  }
+}
+
+/* ---- 375px adjustments ---- */
+@media (max-width: 375px) {
+  .layout-bottom-nav {
+    bottom: 12px;
+    width: calc(100% - 24px);
+    padding: 8px 4px;
+  }
+
+  .layout-nav-item {
+    padding: 8px 10px;
+    min-width: 56px;
+  }
+
+  .layout-nav-label {
+    font-size: 0.625rem;
+  }
+}
+
+/* ---- Override for light-themed pages ---- */
+/* Dashboard, DayChallenge, and Landing all use the light theme */
+.layout:has(.dashboard-page) .layout-header,
+.layout:has(.day-page) .layout-header,
+.layout:has(.landing-page) .layout-header {
+  background-color: #FFFFFF;
+  border-bottom-color: #E0DCF5;
 }
