@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
 import heroImg from '../../assets/hero-landing.png';
+import { days, stats } from '../../data/mockData';
 import './Landing.css';
 
 /**
@@ -8,6 +9,12 @@ import './Landing.css';
  * Introduces the ABTalks 60-Day Coding Challenge to new students.
  */
 function Landing() {
+  // Consume the shared data source so all pages show the same challenge info
+  const todayChallenge = days.find(d => d.status === 'today');
+  const progressPct = stats.completionPercentage; // 20%
+  const currentDay = stats.currentDay;             // 12
+  const totalDays = 60;
+
   return (
     <Layout>
       <div className="landing-page">
@@ -198,29 +205,49 @@ function Landing() {
           </div>
         </section>
 
-        {/* ── CHALLENGE PREVIEW ── */}
-        <div className="land-card land-preview">
-          <div className="land-preview-header">
-            <span className="land-pill">Day 12</span>
-            <span className="land-pill land-pill-accent">Today&apos;s challenge</span>
-          </div>
-          <h3 className="land-preview-title">Build a REST API</h3>
-          <p className="land-preview-desc">
-            Build a REST API with clean routes, validation, and error handling.
-          </p>
-          <div className="land-preview-progress">
-            <div className="land-progress-bar-track">
-              <div className="land-progress-bar-fill" />
+        {/* ── DAILY CHALLENGE CARD (reference-inspired) ── */}
+        {todayChallenge && (
+          <div className="land-daily-challenge">
+            {/* Left: text content */}
+            <div className="land-dc-content">
+              <div className="land-dc-badges">
+                <span className="land-pill land-dc-day-pill">DAY {todayChallenge.dayNumber}</span>
+                <span className="land-pill land-pill-accent">TODAY</span>
+              </div>
+              <h2 className="land-dc-heading">
+                Daily<br />challenge
+              </h2>
+              <p className="land-dc-sub">Build something today.</p>
+              <p className="land-dc-title">{todayChallenge.title}</p>
+              <Link to={`/day/${todayChallenge.dayNumber}`} className="land-dc-cta">
+                Start now →
+              </Link>
             </div>
-            <div className="land-progress-stats">
-              <span>12 / 60 days completed</span>
-              <span className="land-progress-pct">20%</span>
+
+            {/* Right: illustration */}
+            <div className="land-dc-visual" aria-hidden="true">
+              <img
+                src={heroImg}
+                alt=""
+                className="land-dc-img"
+              />
+            </div>
+
+            {/* Bottom: progress strip */}
+            <div className="land-dc-progress">
+              <div className="land-dc-progress-bar">
+                <div
+                  className="land-dc-progress-fill"
+                  style={{ width: `${progressPct}%` }}
+                />
+              </div>
+              <div className="land-dc-progress-meta">
+                <span>{currentDay} / {totalDays} days</span>
+                <span className="land-dc-pct">{progressPct}%</span>
+              </div>
             </div>
           </div>
-          <Link to="/day/12" className="land-btn-outline">
-            View today&apos;s challenge →
-          </Link>
-        </div>
+        )}
 
         {/* ── FINAL CTA ── */}
         <section className="land-cta">

@@ -86,12 +86,19 @@
   border-radius: 16px;
   padding: 20px;
   box-shadow: var(--shadow-md);
-  transition: transform var(--transition-fast, 0.2s) ease, box-shadow var(--transition-fast, 0.2s) ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .dash-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-card, .dash-card:hover {
+    transform: none;
+    transition: none;
+  }
 }
 
 /* HEADER */
@@ -136,15 +143,28 @@
   font-weight: 600;
   font-size: 0.9375rem;
   text-decoration: none;
-  transition: background-color var(--transition-fast, 0.2s) ease;
+  transition: background-color 0.18s ease;
   width: 100%;
   border: none;
   cursor: pointer;
+  outline: none;
 }
 
 .dash-btn-primary:hover {
   background-color: var(--color-primary-dark);
   color: #fff;
+  text-decoration: none;
+}
+
+.dash-btn-primary:focus-visible {
+  outline: 2px solid var(--color-primary-dark);
+  outline-offset: 3px;
+}
+
+/* No click-underline for mouse users */
+.dash-btn-primary:focus:not(:focus-visible) {
+  outline: none;
+  text-decoration: none;
 }
 
 .dash-btn-outline {
@@ -159,12 +179,24 @@
   font-size: 0.875rem;
   text-decoration: none;
   border: 1.5px solid var(--color-text-muted);
-  transition: all var(--transition-fast, 0.2s) ease;
+  transition: all 0.18s ease;
+  outline: none;
 }
 
 .dash-btn-outline:hover {
   border-color: var(--color-text);
   background-color: var(--color-surface);
+  text-decoration: none;
+}
+
+.dash-btn-outline:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.dash-btn-outline:focus:not(:focus-visible) {
+  outline: none;
+  text-decoration: none;
 }
 
 .dash-pill {
@@ -184,50 +216,57 @@
   color: var(--color-accent);
 }
 
-/* STREAK CARD */
+/* STREAK CARD — two-column: current streak + longest streak */
 .dash-streak {
-  text-align: center;
   background: linear-gradient(145deg, #FFFFFF, var(--pastel-yellow));
   border: 1px solid rgba(255, 193, 7, 0.2);
-  padding: 24px 16px;
+  padding: 20px;
 }
 
-.dash-streak-icon {
-  font-size: 2.5rem;
-  margin-bottom: 8px;
+.dash-streak-row {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dash-streak-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 12px 8px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+}
+
+.dash-streak-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+  margin-bottom: 4px;
 }
 
 .dash-streak-number {
-  font-size: 3.5rem;
+  font-size: 2.25rem;
   font-weight: 800;
   color: var(--color-text);
   line-height: 1;
 }
 
-.dash-streak-label {
-  font-size: 1rem;
-  font-weight: 700;
+.dash-streak-sub-label {
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--color-text-muted);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 8px;
+  letter-spacing: 0.04em;
 }
 
-.dash-streak-msg {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-
-.dash-streak-meta {
-  display: inline-block;
-  background-color: rgba(255, 255, 255, 0.7);
-  padding: 6px 16px;
-  border-radius: 9999px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-text);
-}
+/* Legacy selectors kept for backward compat */
+.dash-streak-icon { display: none; }
+.dash-streak-label { display: none; }
+.dash-streak-msg { display: none; }
+.dash-streak-meta { display: none; }
 
 /* MISSED DAY */
 .dash-missed {

@@ -399,3 +399,74 @@ If everything works correctly, stop making unnecessary changes and prepare the p
 **Development Workflow:** AI-assisted development → Git branches → GitHub pull requests → main → Vercel deployment.
 
 **Final Documentation Purpose:** This log can be used as the project's AI-usage record for the hackathon. It should be committed as PROMPTS.md in the repository if the submission requires a GitHub-hosted AI prompt log.
+
+---
+
+## 20. Final UI Polish, Data Synchronization & Accessibility Pass
+
+### AI Instruction
+
+Perform a comprehensive final polish pass to align Landing Page, Dashboard, and Day 12 into a single cohesive product.
+
+**Data Synchronization:**
+- Changed Day 12 mock data title from "Forms & Validation" to "Build a REST API" with accurate description, so all three pages now describe the same challenge.
+- Fixed `longestStreak` from 12 to 7 (Days 1-7 before missed Day 8 — the correct maximum consecutive run).
+- Fixed `completionPercentage` to `Math.round(12/60*100) = 20%` (current day progress).
+- Made Dashboard's missed-day card dynamically reference the actual missed day from data (no hardcoded "Day 8").
+- Connected Landing Page challenge preview to `mockData.days` and `mockData.stats` — single source of truth.
+
+**Navigation Redesign (Bottom Nav):**
+- Replaced top-right nav links with a fixed bottom navigation bar with Home, Dashboard, and Challenge as three equal items.
+- Used clean SVG line icons (no heavy libraries), neomorphic soft-shadow white pill container.
+- Active route highlighted with primary purple tint.
+- All nav items have proper `aria-label` and `aria-current` for accessibility.
+- Added `padding-bottom: 88px` to `layout-main` so content is never hidden behind the nav bar.
+- Removed the layout footer.
+
+**Dashboard Streak Card:**
+- Redesigned from a single centered streak number to a two-column card showing Current Streak (5 🔥) and Longest Streak (7 🏆) side by side, matching the reference image.
+
+**Micro-Interactions (Global):**
+- Applied `transform: translateY(-2px)` + shadow on hover to Landing benefit cards, journey cards, step items, challenge preview, and Dashboard/DayChallenge cards.
+- All transitions are `0.18s ease` — consistent across all three pages.
+- Added `@media (prefers-reduced-motion: reduce)` guards to suppress animations for users who prefer it.
+
+**Accessibility & Focus Fixes:**
+- Replaced `outline: none` on all interactive elements with `:focus-visible` rings using `2px solid #6C63FF` with `3px offset`.
+- Suppressed click-induced underlines/outlines using `:focus:not(:focus-visible) { outline: none; text-decoration: none; }`.
+- DayChallenge goals checklist: replaced native browser checkbox with a custom-styled checkbox (appearance: none) with a pure CSS checkmark, smooth transition, and `:focus-visible` ring.
+- All form inputs in the Proof of Work section now have proper `htmlFor`/`id` pairs.
+- Error messages use `role="alert"` for screen reader announcement.
+
+**DayChallenge UX Fixes:**
+- Made build items, goals, and resources dynamic based on the challenge title — Day 12 shows REST API-specific items.
+- Resource links now open in `target="_blank" rel="noopener noreferrer"` — no scroll jump.
+- SVG icons replace emoji-only GitHub/LinkedIn indicators.
+
+**Build Verified:**
+- `npm run build` completed successfully with zero errors after all changes.
+
+---
+
+## 21. Final Polish Pass — Daily Challenge Card Redesign & Nav Interaction
+
+### AI Instruction
+
+Final UI polish pass. Do NOT redesign the app. Make only targeted corrections:
+
+1. **Daily Challenge Card (Landing Page):** Redesign the existing flat preview card into a reference-inspired lavender banner (`#A78BFA → #9B7EE8` gradient). Two-column layout — large "Daily / challenge" heading + "Build something today." tagline on the left, hero illustration on the right (constrained inside the card, never overlapping text). Progress strip spans full width at the bottom showing `12 / 60 days • 20%`. Data still reads from `mockData.days` (single source of truth). Responsive at 375px, 390px, 430px. `prefers-reduced-motion` respected.
+
+2. **Bottom Navigation Transition:** Active-state transition changed from a sudden rectangular box to a smooth 200ms ease-out fade-in pill. Added a subtle `scaleY` icon pop animation (200ms) on route change. All dimensions, colors, and design unchanged — only the transition behavior polished.
+
+3. **Data Sync (final verification):** `completedDays` (10) vs `currentDay` (12) — Landing now shows `12 / 60` consistently via `stats.currentDay`. No "10 / 60" anywhere. `longestStreak` correctly remains 7.
+
+4. **Content Safe-Area:** `layout-main` padding-bottom upgraded from `88px` to `max(96px, 64px + 16px + env(safe-area-inset-bottom))`. Bottom nav `bottom` position also uses `max(16px, 8px + env(safe-area-inset-bottom))` for iPhone home-bar support.
+
+5. **Build Verified:** `npm run build` — zero errors, 240ms.
+
+### Development / Workflow Record
+
+- No Git commits, pushes, or merges performed.
+- All changes are local — user will review and handle Git independently.
+
+
