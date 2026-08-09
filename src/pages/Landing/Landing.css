@@ -1,0 +1,624 @@
+/* Landing.css — matches Dashboard / DayChallenge visual language */
+
+/* Override Layout shell to match the light theme (identical to Dashboard) */
+.layout:has(.landing-page) {
+  background-color: #F0ECFF;
+}
+
+.layout:has(.landing-page) .layout-header {
+  background-color: #FFFFFF;
+  border-bottom: 1px solid #E0DCF5;
+}
+
+.layout:has(.landing-page) .layout-header .layout-logo {
+  color: #6C63FF;
+}
+
+.layout:has(.landing-page) .layout-header .layout-logo span {
+  color: #FF6584;
+}
+
+.layout:has(.landing-page) .layout-nav a {
+  color: #6B6B8D;
+}
+
+.layout:has(.landing-page) .layout-nav a:hover,
+.layout:has(.landing-page) .layout-nav a.active {
+  color: #1A1A2E;
+  background-color: #F0ECFF;
+}
+
+.layout:has(.landing-page) .layout-footer {
+  background-color: #FFFFFF;
+  color: #6B6B8D;
+  border-top: 1px solid #E0DCF5;
+}
+
+/* ---- PAGE ---- */
+.landing-page {
+  --color-bg: #F0ECFF;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A2E;
+  --color-text-muted: #6B6B8D;
+  --color-primary: #6C63FF;
+  --color-primary-dark: #5A52D5;
+  --color-accent: #FF6584;
+  --shadow-sm: 0 2px 8px rgba(108, 99, 255, 0.04);
+  --shadow-md: 0 4px 16px rgba(108, 99, 255, 0.08);
+  --shadow-lg: 0 8px 24px rgba(108, 99, 255, 0.12);
+
+  --pastel-yellow: #FFF8E1;
+  --pastel-blue: #E8F4FD;
+  --pastel-pink: #FFE8EE;
+  --pastel-green: #E8F5E9;
+  --pastel-purple: #EDE7F6;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Mobile safeguards */
+.landing-page * {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.landing-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+.landing-page {
+  overflow-x: hidden;
+}
+
+/* Base text */
+.landing-page h1, .landing-page h2, .landing-page h3, .landing-page h4 {
+  color: var(--color-text);
+  margin: 0;
+}
+
+.landing-page p {
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ---- CARDS — identical to Dashboard .dash-card ---- */
+.land-card {
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- HERO SECTION ---- */
+.land-hero {
+  background-color: var(--pastel-purple);
+  border: 1px solid rgba(108, 99, 255, 0.1);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.land-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  width: fit-content;
+}
+
+.land-hero-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.land-hero-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.land-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.land-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.land-btn-primary:hover {
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  text-decoration: none;
+}
+
+.land-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.land-link-secondary {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.land-link-secondary:hover {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.land-hero-image {
+  width: 100%;
+  max-width: 280px;
+  margin: 0 auto;
+  border-radius: 12px;
+}
+
+/* ---- STATS BAR ---- */
+.land-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 16px 8px;
+  align-items: flex-start;
+}
+
+.land-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.land-stat-top {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.land-stat-value {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1;
+}
+
+.land-stat-icon-svg {
+  width: 24px;
+  height: 24px;
+  color: var(--color-text);
+}
+
+.land-stat-icon-svg.linkedin-icon {
+  color: #0A66C2;
+  fill: #0A66C2;
+}
+
+.land-stat-label {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* ---- SECTION TITLE ---- */
+.land-section-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+
+.land-section-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+/* ---- JOURNEY TIMELINE ---- */
+.land-journey-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 4px 12px 4px;
+  margin: 0 -4px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+
+.land-journey-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.land-journey-card {
+  min-width: 140px;
+  max-width: 160px;
+  flex-shrink: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--pastel-green);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-snap-align: start;
+}
+
+.land-journey-day {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.land-journey-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.land-journey-desc {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* ---- HOW IT WORKS ---- */
+.land-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.land-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 16px;
+  background-color: var(--pastel-green);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.land-step-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.land-step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.land-step-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.land-step-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ---- WHY ABTALKS ---- */
+.land-benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.land-benefit {
+  background-color: var(--pastel-green);
+  border: 1px solid rgba(76, 175, 80, 0.2);
+  padding: 20px 16px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.land-benefit-icon {
+  font-size: 1.5rem;
+}
+
+.land-benefit-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.land-benefit-desc {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* Full-width benefit */
+.land-benefit-full {
+  grid-column: 1 / -1;
+}
+
+/* ---- CHALLENGE PREVIEW ---- */
+.land-preview {
+  background: linear-gradient(145deg, #FFFFFF, var(--pastel-purple));
+  border: 1px solid rgba(108, 99, 255, 0.1);
+}
+
+.land-preview-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.land-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.land-pill-accent {
+  background-color: var(--pastel-pink);
+  color: var(--color-accent);
+}
+
+.land-preview-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.land-preview-desc {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.land-preview-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.land-progress-bar-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--color-bg);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.land-progress-bar-fill {
+  height: 100%;
+  width: 20%;
+  background-color: var(--color-primary);
+  border-radius: 9999px;
+}
+
+.land-progress-stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.land-progress-pct {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.land-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-text);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border: 1.5px solid var(--color-text-muted);
+  transition: all 0.15s ease;
+  margin-top: 8px;
+}
+
+.land-btn-outline:hover {
+  border-color: var(--color-text);
+  background-color: var(--color-surface);
+  text-decoration: none;
+}
+
+/* ---- FINAL CTA ---- */
+.land-cta {
+  background: linear-gradient(145deg, var(--pastel-purple), #D5CCFF);
+  border-radius: 16px;
+  padding: 32px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.land-cta-icon {
+  font-size: 2.5rem;
+}
+
+.land-cta-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+.land-cta-desc {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 430px) {
+  .landing-page {
+    padding: 20px 16px 32px;
+    gap: 24px;
+  }
+
+  .land-hero {
+    padding: 20px 16px;
+  }
+
+  .land-hero-title {
+    font-size: 1.625rem;
+  }
+
+  .land-stats {
+    gap: 6px;
+    padding: 14px 10px;
+  }
+
+  .land-stat-value {
+    font-size: 1.125rem;
+  }
+
+  .land-section-title {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .landing-page {
+    padding: 16px 12px 28px;
+    gap: 20px;
+  }
+
+  .land-hero {
+    padding: 16px 14px;
+  }
+
+  .land-hero-title {
+    font-size: 1.5rem;
+  }
+
+  .land-hero-desc {
+    font-size: 0.875rem;
+  }
+
+  .land-card {
+    padding: 16px;
+  }
+
+  .land-btn-primary {
+    padding: 12px 24px;
+    font-size: 0.875rem;
+  }
+
+  .land-stats {
+    gap: 4px;
+    padding: 12px 8px;
+  }
+
+  .land-stat-value {
+    font-size: 1rem;
+  }
+
+  .land-stat-label {
+    font-size: 0.5625rem;
+  }
+
+  .land-benefits-grid {
+    gap: 8px;
+  }
+
+  .land-benefit {
+    padding: 16px 12px;
+  }
+
+  .land-journey-card {
+    min-width: 130px;
+    padding: 14px;
+  }
+
+  .land-step {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .land-cta {
+    padding: 24px 16px;
+  }
+
+  .land-cta-title {
+    font-size: 1.25rem;
+  }
+}
