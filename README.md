@@ -8,7 +8,7 @@ ABTalks is a 60-day coding challenge platform designed to help students build co
 
 🔗 **Live Application:** [https://ab-talks-hackathon-ten.vercel.app/](https://ab-talks-hackathon-ten.vercel.app/)
 
-📦 **GitHub Repository:** [https://github.com/simbupdp-wq/AB-talks-hackathon.git](https://github.com/simbupdp-wq/AB-talks-hackathon.git)
+📦 **GitHub Repository:** https://github.com/simbupdp-wq/AB-talks-hackathon
 
 🤖 **AI Prompt & Development Log:** [PROMPTS.md](./PROMPTS.md)
 
@@ -19,9 +19,9 @@ ABTalks is a 60-day coding challenge platform designed to help students build co
 ABTalks helps Indian college students complete a structured 60-day coding journey. The platform emphasizes building in public, establishing daily coding habits, and producing concrete proof of work.
 
 The currently implemented product experience includes:
-- **Landing Page (`/`)**: Product overview, hero section, 4-item statistics card, 60-day journey timeline, how-it-works workflow, why ABTalks benefits grid, today's challenge preview, and final CTA.
-- **Student Dashboard (`/dashboard`)**: Student profile greeting, day streak counter, missed-day recovery banner, today's challenge card, overall progress bar, achievement badges grid, and student standing ranking.
-- **Day 12 Challenge Experience (`/day/12`)**: Challenge task details, "What You'll Build" overview, goals checklist, learning resource links, and proof-of-work submission form (GitHub repo URL, commit URL, and LinkedIn post URL).
+- **Landing Page (`/`)**: Product overview, hero section, 4-item statistics card, 60-day journey timeline, how-it-works workflow, why ABTalks benefits grid, reference-inspired Daily Challenge preview (Day 12: Build a REST API, 12/60 days, 20%), and final CTA.
+- **Student Dashboard (`/dashboard`)**: Student profile greeting, two-column streak card (Current streak: 4, Longest streak: 7), missed-day recovery banner (Day 8: Git & GitHub Deep Dive), today's challenge card, overall progress bar (12 completed · Day 12 of 60 · 20%), achievement badges grid, and student standing ranking.
+- **Day 12 Challenge Experience (`/day/12`)**: "Build a REST API" challenge task details, "What You'll Build" overview, goals checklist, learning resource links, and proof-of-work submission form (GitHub repo URL, commit URL, and LinkedIn post URL).
 - **Responsive Mobile-First UI**: Designed primarily for mobile viewports (390px primary target, tested at 375px and 430px) and responsive across larger screens.
 
 ---
@@ -32,7 +32,7 @@ The currently implemented product experience includes:
 A structured roadmap guiding students from environment setup to a complete proof of work.
 
 ### 📊 Student Dashboard
-Overview of current streak, longest streak, overall completion percentage, achievements, and standing.
+Overview of current streak (4 days), longest streak (7 days), overall completion percentage (12/60 days · 20%), achievements, and standing.
 
 ### 📝 Daily Challenge Experience
 Detailed task breakdown with a goals checklist, resource links (MDN, video tutorials, code examples, practice problems), and proof-of-work form.
@@ -44,7 +44,7 @@ Visual achievement badges (First Commit, 7-Day Streak, Comeback Kid, Double Digi
 Dedicated form for submitting GitHub repository links, commit URLs, and LinkedIn progress post URLs.
 
 ### 📱 Mobile-First Responsive Design
-Built with mobile viewports (390px target) as top priority, delivering readable typography, flex/grid layouts, and zero horizontal page overflow.
+Built with mobile viewports (390px target) as top priority, delivering readable typography, flex/grid layouts, fixed bottom navigation, and zero horizontal page overflow.
 
 ---
 
@@ -65,7 +65,7 @@ The application uses a single unified design system across all pages:
 - **Color Palette:** Deep purple (`#6C63FF`) primary, coral pink (`#FF6584`) accent, light lavender background (`#F0ECFF`), with pastel green, yellow, blue, pink, and purple tokens used for contextual cards and UI states.
 - **Pastel Tokens:** `--pastel-green` (`#E8F5E9`), `--pastel-yellow` (`#FFF8E1`), `--pastel-blue` (`#E8F4FD`), `--pastel-pink` (`#FFE8EE`), `--pastel-purple` (`#EDE7F6`).
 - **Cards & Spacing:** Uniform rounded corners (`16px`), soft shadows (`0 4px 16px rgba(108, 99, 255, 0.08)`), and standard mobile padding.
-- **Header & Navigation:** Shared layout shell with the official ABTalks logo asset and active route navigation.
+- **Header & Navigation:** Shared layout shell with logo header and fixed bottom navigation bar (Home / Dashboard / Challenge) featuring smooth active state transitions.
 
 ---
 
@@ -75,7 +75,7 @@ The application uses a single unified design system across all pages:
 - **Routing:** [React Router DOM 7](https://reactrouter.com/)
 - **Styling:** Vanilla CSS with CSS Custom Properties (Design Tokens)
 - **Icons & Branding:** Inline SVG vector icons & custom brand image assets
-- **Deployment:** [Vercel](https://vercel.com/)
+- **Deployment:** [Vercel](https://vercel.com/) (configured with `vercel.json` SPA route rewrites for client-side routing fallback)
 - **Version Control:** Git & GitHub
 
 ---
@@ -116,6 +116,7 @@ AB-talks-hackathon/
 ├── package.json
 ├── PROMPTS.md
 ├── README.md
+├── vercel.json
 └── vite.config.js
 ```
 
