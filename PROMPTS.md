@@ -1,1 +1,401 @@
+# ABTalks — AI Usage Log
 
+## Project Overview
+
+**Purpose:** A clean record of the AI instructions/prompts used to build, refine, verify, merge, and deploy the ABTalks project.
+
+**Accuracy Note:** This document reconstructs the prompts from the project conversation and development work available in this chat. It is organized as a usable project log, not a claim that every sentence is a verbatim transcript of the original messages.
+
+**Final Implemented Routes:**
+- `/` — Landing Page
+- `/dashboard` — Student Dashboard
+- `/day/12` — Day 12 Challenge
+
+**Technology Discussed/Used:** React + Vite, CSS, Git/GitHub, Vercel.
+
+---
+
+## 1. Project Foundation
+
+### AI Instruction
+Build the ABTalks Vibe Code Hackathon project as a polished, minimal, mobile-first web application for a 60-Day Coding Challenge for Indian college students.
+
+Create a clean React + Vite application with a clear project structure and reusable components. Establish the main routes:
+- `/`
+- `/dashboard`
+- `/day/12`
+
+Use a consistent design system across the entire application. Keep the implementation practical for a hackathon and avoid unnecessary complexity.
+
+The primary target is a mobile viewport around 390px, while keeping the application responsive at wider sizes.
+
+The product should communicate the core idea: students build something every day, commit their work to GitHub, and share visible proof of their progress.
+
+---
+
+## 2. Shared Product Design
+
+### AI Instruction
+Create one unified ABTalks visual language rather than making each page look like a separate product.
+
+Use the same typography, font hierarchy, spacing, rounded cards, button treatment, pastel color system, header/navigation, page background, and responsive behavior across the Landing Page, Dashboard, and Day 12 page.
+
+Keep the design minimal, modern, friendly, and slightly polished without over-designing it.
+
+The pages should feel like they were designed together by one designer.
+
+---
+
+## 3. Student Dashboard
+
+### AI Instruction
+Build the ABTalks student dashboard.
+
+Include:
+- ABTalks header and navigation
+- Home and Dashboard navigation
+- Student greeting and avatar
+- Track and current day
+- Day streak and best streak
+- Missed-day/recovery message
+- Today's challenge card
+- Challenge title, description, estimated time and difficulty
+- Start Challenge CTA
+- Progress section with completed days and percentage
+- Achievement grid
+  - First Commit
+  - 7-Day Streak
+  - Comeback Kid
+  - Double Digits
+  - Locked/incomplete achievements such as Halfway There and Consistent Coder
+- Student standing/ranking
+- Footer
+
+Make it mobile-first, readable, responsive, and visually consistent with the rest of ABTalks.
+
+---
+
+## 4. Day 12 Challenge Experience
+
+### AI Instruction
+Build the Day 12 challenge page as a detailed challenge experience that matches the Dashboard design.
+
+Include:
+- ABTalks header/navigation
+- Back to Dashboard
+- Day 12 badge
+- Today's Challenge badge
+- Challenge title
+- Challenge description
+- Estimated time
+- Difficulty
+- What You'll Build
+- Goals/checklist
+- Resources
+  - MDN Web Docs
+  - Video Tutorial
+  - Code Examples
+  - Practice Problems
+- Proof of Work
+  - GitHub repository URL
+  - GitHub commit URL
+  - LinkedIn post URL
+  - Submit Proof button
+
+Keep the same typography, colors, cards, spacing and buttons as the Dashboard.
+
+---
+
+## 5. Landing Page — Initial Build
+
+### AI Instruction
+Create the ABTalks landing page as the entry point to the product.
+
+Include:
+- ABTalks logo/header
+- Home and Dashboard navigation
+- Hero section
+  - 60-Day Coding Challenge label
+  - Strong main headline
+  - Supporting description
+  - Primary CTA
+  - See how it works
+  - Hero illustration
+- Stats section
+  - 60 Days
+  - 5 Tracks
+  - GitHub Proof
+  - LinkedIn Posts
+- 60-Day Journey
+- How It Works
+  - Four-step sequence
+- Why ABTalks?
+  - Build
+  - Consistency
+  - Proof
+  - Visibility
+  - Portfolio
+- Day 12 preview
+- Final CTA
+- Footer
+
+The Landing Page must look like the same product as the Dashboard and Day 12 page.
+
+---
+
+## 6. Reference Images & Visual Matching
+
+### AI Instruction
+Use the supplied reference images as visual guidance for the ABTalks interface.
+
+Follow the reference layout, spacing, hierarchy, card treatment, typography scale, pastel visual language and overall feeling.
+
+Do not make one page visually unrelated to another. The existing Dashboard and Day 12 implementation should be treated as the design source of truth when refining the Landing Page.
+
+Keep the result minimal and avoid unnecessary visual effects or decorative elements.
+
+---
+
+## 7. Hero Image Overlap Fix
+
+### AI Instruction
+Fix the Landing Page hero section so the illustration never overlaps the heading, description, CTA, or other text.
+
+Use a proper responsive layout. On mobile, render the image after the text and CTA content.
+
+The image must:
+- stay inside its container
+- preserve its aspect ratio
+- never cover text
+- never clip important content
+- never create horizontal overflow
+- work correctly around 390px, 375px and 430px widths
+
+Do not solve the problem by simply shrinking text until it becomes unreadable.
+
+---
+
+## 8. ABTalks Logo Integration
+
+### AI Instruction
+Use the provided ABTalks logo asset in the header instead of recreating the logo with ordinary text.
+
+Preserve the logo's aspect ratio and proportions. Make it clearly visible without making it unnecessarily tiny.
+
+Use the same logo treatment consistently on the Landing Page, Dashboard and Day 12 page.
+
+Do not stretch, distort or replace the provided logo with a different logo.
+
+---
+
+## 9. Landing Page Color Synchronization
+
+### AI Instruction
+Synchronize the Landing Page pastel card colors with the established Dashboard design.
+
+Use semantic color tokens rather than manually creating slightly different shades for similar components.
+
+For the Why ABTalks cards:
+- Build
+- Consistency
+- Proof
+- Visibility
+- Portfolio
+use intentional pastel colors that match the existing product language.
+
+If a semantic card uses the yellow pastel, reuse the exact same yellow token. Do the same for blue, green, pink and lavender.
+
+Locked/incomplete achievement cards may remain muted/gray.
+
+The goal is a coherent product-wide color system, not random pastel variations.
+
+---
+
+## 10. Typography & Text Fit
+
+### AI Instruction
+Review all Landing Page text for mobile readability.
+
+Fix awkward wrapping, oversized text, clipping, and text that does not fit naturally inside cards.
+
+For the Day 12 preview card, keep the title and description concise enough to fit the available width. If necessary, rewrite the description into a shorter equivalent sentence instead of shrinking the font excessively.
+
+Maintain a clear heading/body hierarchy consistent with the Dashboard and Day 12 page.
+
+---
+
+## 11. Stats Bar Layout
+
+### AI Instruction
+Fix the four Landing Page statistics so they fit cleanly and have equal visual weight:
+- 60 DAYS
+- 5 TRACKS
+- GITHUB PROOF
+- LINKEDIN POSTS
+
+Keep the four items aligned and readable at the mobile target width.
+
+Use recognizable GitHub and LinkedIn logo/icon treatments where available instead of unrelated generic emojis.
+
+Avoid clipping, overlap, uneven spacing, or labels that break the layout.
+
+---
+
+## 12. Final Landing Page Refinement
+
+### AI Instruction
+Review the Landing Page without rebuilding the entire application from scratch.
+
+Preserve working sections and only correct actual design inconsistencies or bugs.
+
+Make sure:
+- header matches the Dashboard
+- logo is correct
+- typography matches
+- colors match the established tokens
+- cards use consistent styling
+- Day 12 preview matches the real challenge card style
+- buttons are consistent
+- sections have balanced spacing
+- mobile layout is clean
+- no text overlaps images
+- no horizontal overflow exists
+
+Use efficient token usage and avoid unnecessary changes.
+
+---
+
+## 13. Responsive Verification
+
+### AI Instruction
+Verify the ABTalks interface at approximately:
+- 390px
+- 375px
+- 430px
+
+Check every route for:
+- horizontal overflow
+- text collision
+- image overlap
+- clipped cards
+- navigation problems
+- buttons overflowing
+- incorrect logo size
+- inconsistent spacing
+- unreadable text
+- broken responsive grids
+
+The mobile layout is the primary target.
+
+Keep desktop functional without compromising the mobile design.
+
+---
+
+## 14. Build & Route Verification
+
+### AI Instruction
+Run npm run build and verify the application builds successfully with zero errors.
+
+Verify:
+- `/` loads correctly
+- `/dashboard` loads correctly
+- `/day/12` loads correctly
+
+Check navigation between the pages and make sure the final implementation has no route-breaking issues.
+
+Do not modify working features unnecessarily.
+
+---
+
+## 15. Git Collaboration
+
+### Development / Workflow Record
+Work using Git branches so different parts of the project can be developed independently.
+
+Relevant work was separated into branches for:
+- project foundation
+- dashboard
+- Day 12
+- final landing page
+
+Commit completed work with clear commit messages, push branches to GitHub, create pull requests where needed, resolve conflicts if any, and merge the completed work into main.
+
+Before merging, make sure the final code builds successfully and the pages remain consistent.
+
+---
+
+## 16. Final Landing Branch
+
+### Development / Workflow Record
+Create a final landing-page branch and use it to finish the Landing Page while preserving the already working Dashboard and Day 12 implementation.
+
+Review the existing pages first. Do not rebuild the Dashboard or Day 12 unnecessarily.
+
+After the final Landing Page refinements:
+- verify the build
+- verify routes
+- verify responsive behavior
+- commit the changes
+- push the branch
+- create the pull request
+- merge the final work into main.
+
+---
+
+## 17. Production Deployment
+
+### Development / Workflow Record
+Deploy the completed ABTalks project from the GitHub main branch to Vercel.
+
+Use the existing React/Vite project configuration.
+
+Verify that the production build succeeds and that the deployed site correctly serves:
+- `/`
+- `/dashboard`
+- `/day/12`
+
+After deployment, manually test the live site on mobile and desktop widths.
+
+Do not add unnecessary backend services or databases when the current frontend implementation does not require them.
+
+---
+
+## 18. Final QA
+
+### Development / Workflow Record
+Perform a final manual QA pass on the live ABTalks website.
+
+Check:
+- Landing Page
+- Dashboard
+- Day 12
+- navigation
+- buttons
+- logo
+- images
+- typography
+- pastel colors
+- card consistency
+- mobile responsiveness
+- no horizontal scrolling
+- no image/text overlap
+- no broken routes
+
+If everything works correctly, stop making unnecessary changes and prepare the project for hackathon submission.
+
+---
+
+## 19. Final Project Snapshot
+
+**Implemented Product:** ABTalks — 60-Day Coding Challenge for Indian college students.
+
+**Frontend:** React + Vite with responsive CSS and reusable UI components.
+
+**Core Routes:**
+- `/` — Landing Page
+- `/dashboard` — Student Dashboard
+- `/day/12` — Day 12 Challenge
+
+**Development Workflow:** AI-assisted development → Git branches → GitHub pull requests → main → Vercel deployment.
+
+**Final Documentation Purpose:** This log can be used as the project's AI-usage record for the hackathon. It should be committed as PROMPTS.md in the repository if the submission requires a GitHub-hosted AI prompt log.
