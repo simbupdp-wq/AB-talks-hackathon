@@ -1,6 +1,6 @@
-/* DayChallenge.css */
+/* DayChallenge.css — matches Dashboard visual language exactly */
 
-/* Override Layout shell to match the light theme */
+/* Override Layout shell to match the light theme (identical to Dashboard) */
 .layout:has(.day-page) {
   background-color: #F0ECFF;
 }
@@ -34,46 +34,100 @@
   border-top: 1px solid #E0DCF5;
 }
 
+/* ---- PAGE CONTAINER ---- */
 .day-page {
-  --bg-color: #F0ECFF;
-  --card-bg: #FFFFFF;
-  --text-main: #1A1A2E;
-  --text-muted: #6B6B8D;
-  --primary-color: #6C63FF;
-  --accent-color: #FF6584;
+  /* Light theme overrides — identical to Dashboard */
+  --color-bg: #F0ECFF;
+  --color-surface: #FFFFFF;
+  --color-text: #1A1A2E;
+  --color-text-muted: #6B6B8D;
+  --color-primary: #6C63FF;
+  --color-primary-dark: #5A52D5;
+  --color-accent: #FF6584;
   --border-color: #E0DCF5;
+  --shadow-sm: 0 2px 8px rgba(108, 99, 255, 0.04);
+  --shadow-md: 0 4px 16px rgba(108, 99, 255, 0.08);
+  --shadow-lg: 0 8px 24px rgba(108, 99, 255, 0.12);
+
+  /* Pastels — identical to Dashboard */
+  --pastel-yellow: #FFF8E1;
+  --pastel-blue: #E8F4FD;
+  --pastel-pink: #FFE8EE;
+  --pastel-green: #E8F5E9;
+  --pastel-purple: #EDE7F6;
+
+  /* Form */
+  --input-bg: #F5F3FF;
   --success-bg: #E8F5E9;
   --success-text: #2E7D32;
-  --input-bg: #F5F3FF;
-  
-  background-color: var(--bg-color);
-  padding: 24px 16px;
+  --danger-color: #E53935;
+
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding: 24px 16px 40px;
   display: flex;
   flex-direction: column;
   gap: 24px;
-  font-family: 'Inter', sans-serif;
-  color: var(--text-main);
-  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
+/* Mobile safeguards — identical to Dashboard */
+.day-page * {
+  max-width: 100%;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.day-page img {
+  max-width: 100%;
+  height: auto;
+}
+
+.day-page {
+  overflow-x: hidden;
+}
+
+/* ---- BACK LINK ---- */
 .day-back {
-  display: inline-block;
-  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 8px;
+  font-size: 0.875rem;
   transition: color 0.2s ease;
 }
 
 .day-back:hover {
-  color: var(--primary-color);
+  color: var(--color-primary);
+  text-decoration: none;
 }
 
+/* ---- CARDS — identical to Dashboard .dash-card ---- */
+.day-card {
+  background-color: var(--color-surface);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---- HERO ---- */
 .day-hero {
+  background-color: var(--pastel-purple);
+  border: 1px solid rgba(108, 99, 255, 0.1);
+  border-radius: 16px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  box-shadow: var(--shadow-md);
 }
 
 .day-hero-badges {
@@ -82,25 +136,36 @@
   gap: 8px;
 }
 
+/* Pills — matching Dashboard .dash-pill */
 .day-pill {
-  background-color: var(--primary-color);
-  color: #fff;
+  display: inline-block;
   padding: 4px 12px;
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.5px;
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
+/* Status pills — matching Dashboard .dash-pill-accent */
 .day-pill-status {
+  display: inline-block;
   padding: 4px 12px;
   border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.day-pill-status.today {
+  background-color: var(--pastel-pink);
+  color: var(--color-accent);
 }
 
 .day-pill-status.completed {
-  background-color: var(--success-bg);
+  background-color: var(--pastel-green);
   color: var(--success-text);
 }
 
@@ -109,61 +174,88 @@
   color: #C62828;
 }
 
-.day-pill-status.today {
-  background-color: #FFF3E0;
-  color: #EF6C00;
-}
-
 .day-pill-status.locked {
   background-color: #F5F5F5;
   color: #9E9E9E;
 }
 
 .day-hero-title {
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   margin: 0;
   line-height: 1.2;
+  color: var(--color-text);
+}
+
+.day-hero-desc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
 }
 
 .day-meta {
   display: flex;
   gap: 16px;
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-size: 0.8125rem;
   font-weight: 600;
+  color: var(--color-primary);
 }
 
-.day-card {
-  background-color: var(--card-bg);
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 2px 12px rgba(108, 99, 255, 0.08);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.day-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(108, 99, 255, 0.12);
-}
-
+/* ---- SECTION TITLE ---- */
 .day-section-title {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: 700;
   margin: 0 0 16px 0;
+  color: var(--color-text);
 }
 
+/* ---- TASK DESCRIPTION ---- */
 .day-task-text {
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   margin: 0;
 }
 
+/* ---- WHAT YOU'LL BUILD ---- */
+.day-build {
+  background: linear-gradient(145deg, #FFFFFF, var(--pastel-blue));
+  border: 1px solid rgba(108, 99, 255, 0.08);
+}
+
+.day-build-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.day-build-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.day-build-list li .day-build-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.875rem;
+}
+
+/* ---- CHECKLIST ---- */
 .day-checklist {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
 .day-check-item {
@@ -171,29 +263,36 @@
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  padding: 8px 0;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-bg);
   transition: opacity 0.3s ease;
+}
+
+.day-check-item:last-child {
+  border-bottom: none;
 }
 
 .day-check-item input[type=checkbox] {
   width: 20px;
   height: 20px;
-  accent-color: var(--primary-color);
+  accent-color: var(--color-primary);
   cursor: pointer;
+  flex-shrink: 0;
   transition: all 0.2s ease;
 }
 
 .day-check-item span {
-  font-size: 0.95rem;
-  color: var(--text-main);
+  font-size: 0.9375rem;
+  color: var(--color-text);
   transition: all 0.3s ease;
 }
 
 .day-check-item.checked span {
   text-decoration: line-through;
-  color: var(--text-muted);
+  color: var(--color-text-muted);
 }
 
+/* ---- RESOURCES ---- */
 .day-resources-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -205,46 +304,61 @@
   align-items: center;
   gap: 8px;
   padding: 12px;
-  border: 1px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
   border-radius: 12px;
   text-decoration: none;
-  color: var(--text-main);
+  color: var(--color-text);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
+  background-color: var(--color-surface);
   transition: all 0.2s ease;
 }
 
 .day-resource-btn:hover {
   background-color: var(--input-bg);
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
+  text-decoration: none;
+  transform: translateY(-1px);
 }
 
+/* ---- PROOF OF WORK FORM ---- */
 .day-proof {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+.day-proof-group-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-top: 4px;
+}
+
 .day-proof-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .day-proof-field label {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  color: var(--text-main);
+  color: var(--color-text-muted);
 }
 
 .day-proof-input {
   background-color: var(--input-bg);
-  border: 1px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
   border-radius: 12px;
   padding: 12px 16px;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-family: inherit;
-  color: var(--text-main);
+  color: var(--color-text);
   width: 100%;
   box-sizing: border-box;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -252,87 +366,219 @@
 
 .day-proof-input:focus {
   outline: none;
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
 }
 
+.day-proof-input.input-error {
+  border-color: var(--danger-color);
+  box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.08);
+}
+
+.day-proof-error {
+  font-size: 0.75rem;
+  color: var(--danger-color);
+  font-weight: 500;
+  margin: 0;
+  animation: fadeInError 0.2s ease;
+}
+
+@keyframes fadeInError {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- SUBMIT BUTTON — matching Dashboard .dash-btn-primary ---- */
 .day-submit-btn {
-  background-color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-primary);
   color: #fff;
   border: none;
   border-radius: 12px;
-  padding: 16px;
-  font-size: 1rem;
-  font-weight: 700;
+  padding: 14px 24px;
+  font-size: 0.9375rem;
+  font-weight: 600;
   cursor: pointer;
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
+  text-decoration: none;
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .day-submit-btn:hover {
-  background-color: #574FDE;
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  text-decoration: none;
 }
 
 .day-submit-btn:active {
   transform: scale(0.98);
 }
 
+/* ---- SUCCESS STATE ---- */
 .day-success {
-  background-color: var(--success-bg);
+  background: linear-gradient(145deg, #FFFFFF, var(--pastel-green));
+  border: 1px solid rgba(76, 175, 80, 0.15);
   text-align: center;
-  padding: 32px 24px;
+  padding: 28px 20px;
   animation: fadeIn 0.5s ease;
 }
 
 .day-success-icon {
-  font-size: 3rem;
-  margin-bottom: 16px;
+  font-size: 2.5rem;
+  margin-bottom: 12px;
 }
 
 .day-success h2 {
   color: var(--success-text);
   margin: 0 0 8px 0;
-  font-size: 1.5rem;
+  font-size: 1.375rem;
 }
 
 .day-success p {
-  color: var(--text-main);
-  margin: 0 0 24px 0;
+  color: var(--color-text-muted);
+  margin: 0 0 20px 0;
+  font-size: 0.9375rem;
   line-height: 1.5;
 }
 
+.day-success-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.day-success-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--success-text);
+}
+
+.day-success-check .check-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  background-color: var(--success-text);
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ---- COMPLETED PROOF LINKS ---- */
 .day-proof-links {
   display: flex;
   gap: 12px;
 }
 
+/* ---- DAY NAVIGATION ---- */
 .day-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 0;
+  padding: 8px 0;
 }
 
 .day-nav-link {
-  color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--color-text);
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.875rem;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: opacity 0.2s ease;
+  border: 1.5px solid var(--color-text-muted);
+  transition: all 0.15s ease;
 }
 
 .day-nav-link:hover {
-  opacity: 0.8;
+  border-color: var(--color-text);
+  background-color: var(--color-surface);
+  text-decoration: none;
 }
 
+/* ---- ANIMATIONS ---- */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---- RESPONSIVE — matching Dashboard breakpoints ---- */
 @media (max-width: 430px) {
   .day-page {
-    padding: 20px 16px;
+    padding: 20px 16px 32px;
+    gap: 20px;
+  }
+
+  .day-hero-title {
+    font-size: 1.375rem;
+  }
+
+  .day-hero-desc {
+    font-size: 0.875rem;
+  }
+
+  .day-meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 375px) {
+  .day-page {
+    padding: 16px 12px 28px;
+    gap: 16px;
+  }
+
+  .day-hero {
+    padding: 16px;
+  }
+
+  .day-hero-title {
+    font-size: 1.25rem;
+  }
+
+  .day-card {
+    padding: 16px;
+  }
+
+  .day-submit-btn {
+    padding: 12px 20px;
+    font-size: 0.875rem;
+  }
+
+  .day-resources-grid {
+    gap: 8px;
+  }
+
+  .day-resource-btn {
+    padding: 10px;
+    font-size: 0.8125rem;
+  }
+
+  .day-proof-input {
+    padding: 10px 14px;
+    font-size: 0.875rem;
+  }
+
+  .day-nav-link {
+    padding: 8px 14px;
+    font-size: 0.8125rem;
   }
 }
