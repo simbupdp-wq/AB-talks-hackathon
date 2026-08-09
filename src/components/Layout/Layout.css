@@ -21,15 +21,17 @@
 }
 
 .layout-logo {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-primary);
+  display: flex;
+  align-items: center;
   text-decoration: none;
-  letter-spacing: -0.5px;
 }
 
-.layout-logo span {
-  color: var(--color-accent);
+.layout-logo-img {
+  height: 32px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  display: block;
 }
 
 .layout-nav {

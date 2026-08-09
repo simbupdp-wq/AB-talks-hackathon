@@ -1,92 +1,108 @@
+import { Link } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
-import StreakCounter from '../../components/StreakCounter/StreakCounter';
-import ProgressBar from '../../components/ProgressBar/ProgressBar';
-import DayCard from '../../components/DayCard/DayCard';
-import AchievementBadge from '../../components/AchievementBadge/AchievementBadge';
-import { student, streakData, days, achievements, stats } from '../../data/mockData';
+import { student, streakData, days, achievements, stats, challengeConfig } from '../../data/mockData';
+import './Dashboard.css';
 
-/**
- * Dashboard — the "/dashboard" route.
- * Shows the student's challenge overview.
- * 
- * TODO: Polish the full dashboard with:
- * - Student profile card
- * - Streak visualization
- * - Progress chart
- * - Recent activity feed
- * - Achievement gallery
- * - Quick-access to today's challenge
- */
 function Dashboard() {
-  // Get the most recent days (last 5 completed + today)
-  const recentDays = days.filter(d => d.status !== 'locked').slice(-6);
-
+  const todayChallenge = days.find(d => d.status === 'today');
+  const hasMissedDay = days.some(d => d.status === 'missed');
+  const currentDay = stats.currentDay;
+  const percentage = Math.round((currentDay / challengeConfig.totalDays) * 100);
+  
   return (
     <Layout>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
-        {/* Student greeting */}
-        <div>
-          <h1 style={{ fontSize: 'var(--font-size-xl)', fontWeight: 'var(--font-weight-bold)' }}>
-            Hey, {student.name.split(' ')[0]} 👋
-          </h1>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-sm)' }}>
-            {student.track} • {student.college}
-          </p>
+      <div className="dashboard-page">
+        {/* 1. HEADER - greeting with avatar */}
+        <div className="dash-header">
+          <img src={student.avatarUrl} alt={student.name} className="dash-avatar" />
+          <div>
+            <h1>Hey, {student.name.split(' ')[0]} 👋</h1>
+            <p className="dash-subtitle">{student.track} • Day {stats.currentDay}</p>
+          </div>
         </div>
 
-        {/* Streak */}
-        <StreakCounter
-          currentStreak={streakData.currentStreak}
-          longestStreak={streakData.longestStreak}
-        />
+        {/* 2. STREAK CARD */}
+        <div className="dash-card dash-streak">
+          <div className="dash-streak-icon">🔥</div>
+          <div className="dash-streak-number">{streakData.currentStreak}</div>
+          <div className="dash-streak-label">day streak</div>
+          <p className="dash-streak-msg">Keep the momentum going!</p>
+          <div className="dash-streak-meta">
+            <span>Best: {streakData.longestStreak} days</span>
+          </div>
+        </div>
 
-        {/* Progress */}
-        <ProgressBar
-          completed={stats.completedDays}
-          total={60}
-          label="Challenge Progress"
-        />
+        {/* 3. MISSED DAY RECOVERY (if applicable) */}
+        {hasMissedDay && (
+          <div className="dash-card dash-missed">
+            <div className="dash-missed-icon">💛</div>
+            <h3>You missed a day</h3>
+            <p>Your progress is still here. Every day is a fresh start.</p>
+            <Link to="/day/8" className="dash-btn-outline">Review Day 8 →</Link>
+          </div>
+        )}
 
-        {/* Recent Days */}
-        <div>
-          <h2 style={{
-            fontSize: 'var(--font-size-md)',
-            fontWeight: 'var(--font-weight-semibold)',
-            marginBottom: 'var(--space-sm)',
-          }}>
-            Recent Activity
-          </h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
-            {recentDays.map(day => (
-              <DayCard
-                key={day.dayNumber}
-                dayNumber={day.dayNumber}
-                title={day.title}
-                status={day.status}
-              />
+        {/* 4. TODAY'S CHALLENGE */}
+        {todayChallenge && (
+          <div className="dash-card dash-today">
+            <div className="dash-today-header">
+              <span className="dash-pill">DAY {todayChallenge.dayNumber}</span>
+              <span className="dash-pill dash-pill-accent">Today&apos;s challenge</span>
+            </div>
+            <h2 className="dash-today-title">{todayChallenge.title}</h2>
+            <p className="dash-today-desc">{todayChallenge.description}</p>
+            <div className="dash-today-meta">
+              <span>⏱ ~2 hours</span>
+              <span>📚 Intermediate</span>
+            </div>
+            <Link to={`/day/${todayChallenge.dayNumber}`} className="dash-btn-primary">
+              Start Challenge →
+            </Link>
+          </div>
+        )}
+
+        {/* 5. PROGRESS */}
+        <div className="dash-card dash-progress">
+          <h3 className="dash-section-title">Your Progress</h3>
+          <div className="dash-progress-bar-track">
+            <div className="dash-progress-bar-fill" style={{ width: `${percentage}%` }} />
+          </div>
+          <div className="dash-progress-stats">
+            <span>{currentDay} / {challengeConfig.totalDays} days completed</span>
+            <span className="dash-progress-pct">{percentage}%</span>
+          </div>
+          {todayChallenge && (
+            <Link to={`/day/${todayChallenge.dayNumber}`} className="dash-btn-outline" style={{ marginTop: '8px' }}>
+              View today&apos;s challenge →
+            </Link>
+          )}
+        </div>
+
+        {/* 6. ACHIEVEMENTS */}
+        <div className="dash-achievements">
+          <h3 className="dash-section-title">Achievements</h3>
+          <div className="dash-achievements-grid">
+            {achievements.slice(0, 6).map(ach => (
+              <div key={ach.id} className={`dash-card dash-badge ${ach.isEarned ? 'earned' : 'locked'}`}>
+                <span className="dash-badge-icon">{ach.icon}</span>
+                <span className="dash-badge-title">{ach.title}</span>
+                <span className="dash-badge-desc">{ach.description}</span>
+              </div>
             ))}
           </div>
         </div>
 
-        {/* Achievements */}
-        <div>
-          <h2 style={{
-            fontSize: 'var(--font-size-md)',
-            fontWeight: 'var(--font-weight-semibold)',
-            marginBottom: 'var(--space-sm)',
-          }}>
-            Achievements
-          </h2>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
-            {achievements.slice(0, 4).map(ach => (
-              <AchievementBadge
-                key={ach.id}
-                title={ach.title}
-                description={ach.description}
-                icon={ach.icon}
-                isEarned={ach.isEarned}
-              />
-            ))}
+        {/* 7. STUDENT STANDING */}
+        <div className="dash-card dash-standing">
+          <h3 className="dash-section-title">Your Standing</h3>
+          <div className="dash-standing-content">
+            <div className="dash-standing-rank">
+              <span className="dash-standing-number">#47</span>
+              <span className="dash-standing-label">out of 2,340 students</span>
+            </div>
+            <div className="dash-standing-stat">
+              <span>🏆 Top 2%</span>
+            </div>
           </div>
         </div>
       </div>

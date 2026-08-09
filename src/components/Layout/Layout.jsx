@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import logoImg from '../../assets/logo-abtalks.png';
 import './Layout.css';
 
 /**
@@ -19,8 +20,8 @@ function Layout({ children }) {
   return (
     <div className="layout">
       <header className="layout-header">
-        <Link to="/" className="layout-logo">
-          AB<span>Talks</span>
+        <Link to="/" className="layout-logo" aria-label="ABTalks Home">
+          <img src={logoImg} alt="ABTalks Logo" className="layout-logo-img" />
         </Link>
         <nav className="layout-nav">
           <Link to="/" className={isActive('/')}>Home</Link>

@@ -1,177 +1,286 @@
+import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Layout from '../../components/Layout/Layout';
-import ProofSubmission from '../../components/ProofSubmission/ProofSubmission';
 import { days } from '../../data/mockData';
+import './DayChallenge.css';
 
 /**
  * DayChallenge — the "/day/:dayNumber" route.
- * Shows details for a specific challenge day.
- * 
- * TODO: Polish with:
- * - Day hero header with status
- * - Full task description and learning resources
- * - Submission status indicator
- * - Navigation to prev/next day
- * - Motivational copy for different states
+ * Shows a single challenge day with task details, checklist,
+ * resources, and proof-of-work submission.
  */
 function DayChallenge() {
   const { dayNumber } = useParams();
   const dayNum = parseInt(dayNumber, 10);
-
-  // Find this day's data
   const dayData = days.find(d => d.dayNumber === dayNum);
 
-  // Handle invalid day numbers
+  const [checklist, setChecklist] = useState([
+    { id: 1, text: 'Understand the requirement', checked: false },
+    { id: 2, text: 'Set up the project structure', checked: false },
+    { id: 3, text: 'Implement the required functionality', checked: false },
+    { id: 4, text: 'Test the result', checked: false },
+    { id: 5, text: 'Push your code to GitHub', checked: false },
+    { id: 6, text: 'Share your progress on LinkedIn', checked: false },
+  ]);
+
+  const [githubUrl, setGithubUrl] = useState('');
+  const [commitUrl, setCommitUrl] = useState('');
+  const [linkedinUrl, setLinkedinUrl] = useState('');
+  const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
+
+  const toggleCheck = (id) => {
+    setChecklist(prev => prev.map(item =>
+      item.id === id ? { ...item, checked: !item.checked } : item
+    ));
+  };
+
+  // Simple URL validation
+  const isValidUrl = (url) => {
+    if (!url.trim()) return false;
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const newErrors = {};
+
+    if (!githubUrl.trim()) {
+      newErrors.githubUrl = 'GitHub repository URL is required';
+    } else if (!isValidUrl(githubUrl)) {
+      newErrors.githubUrl = 'Please enter a valid URL';
+    }
+
+    if (!commitUrl.trim()) {
+      newErrors.commitUrl = 'Commit URL is required';
+    } else if (!isValidUrl(commitUrl)) {
+      newErrors.commitUrl = 'Please enter a valid URL';
+    }
+
+    if (!linkedinUrl.trim()) {
+      newErrors.linkedinUrl = 'LinkedIn post URL is required';
+    } else if (!isValidUrl(linkedinUrl)) {
+      newErrors.linkedinUrl = 'Please enter a valid URL';
+    }
+
+    setErrors(newErrors);
+
+    if (Object.keys(newErrors).length === 0) {
+      setSubmitted(true);
+    }
+  };
+
+  // Handle invalid day
   if (!dayData) {
     return (
       <Layout>
-        <div style={{ textAlign: 'center', paddingTop: 'var(--space-2xl)' }}>
-          <h1 style={{ fontSize: 'var(--font-size-xl)' }}>Day not found</h1>
-          <p style={{ color: 'var(--color-text-muted)', marginTop: 'var(--space-sm)' }}>
-            Day {dayNumber} doesn&apos;t exist in the 60-day challenge.
-          </p>
-          <Link
-            to="/dashboard"
-            style={{ color: 'var(--color-primary)', marginTop: 'var(--space-md)', display: 'inline-block' }}
-          >
-            ← Back to Dashboard
-          </Link>
+        <div className="day-page">
+          <div className="day-card" style={{ textAlign: 'center', padding: '48px 20px' }}>
+            <h2 style={{ marginBottom: '8px' }}>Day not found</h2>
+            <p style={{ marginBottom: '20px' }}>Day {dayNumber} doesn&apos;t exist in the 60-day challenge.</p>
+            <Link to="/dashboard" className="day-submit-btn" style={{ textDecoration: 'none' }}>
+              ← Back to Dashboard
+            </Link>
+          </div>
         </div>
       </Layout>
     );
   }
 
-  const statusMessages = {
-    completed: { label: 'Completed ✅', color: 'var(--color-success)' },
-    missed:    { label: 'Missed ❌',    color: 'var(--color-danger)' },
-    today:     { label: "Today's Challenge 📍", color: 'var(--color-primary)' },
-    locked:    { label: 'Locked 🔒',    color: 'var(--color-text-muted)' },
+  const statusConfig = {
+    completed: { label: 'Completed ✅', className: 'completed' },
+    missed: { label: 'Missed', className: 'missed' },
+    today: { label: "Today's Challenge", className: 'today' },
+    locked: { label: 'Locked 🔒', className: 'locked' },
   };
+  const status = statusConfig[dayData.status] || statusConfig.locked;
 
-  const statusInfo = statusMessages[dayData.status] || statusMessages.locked;
+  // "What You'll Build" items based on the challenge
+  const buildItems = [
+    { icon: '📝', text: 'A fully functional registration form with multiple input fields' },
+    { icon: '✅', text: 'Client-side validation with real-time error messages' },
+    { icon: '♿', text: 'Accessible form labels and keyboard navigation' },
+    { icon: '🎨', text: 'Clean, responsive form styling' },
+  ];
 
-  const handleProofSubmit = (data) => {
-    // In a real app, this would save to a database.
-    // For the hackathon, we just log it.
-    console.log('Proof submitted:', data);
-    alert(`Proof submitted for Day ${data.dayNumber}! (Demo — no backend)`);
-  };
+  const resources = [
+    { icon: '📖', label: 'MDN Web Docs', url: '#' },
+    { icon: '📺', label: 'Video Tutorial', url: '#' },
+    { icon: '💻', label: 'Code Examples', url: '#' },
+    { icon: '📝', label: 'Practice Problems', url: '#' },
+  ];
 
   return (
     <Layout>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
-        {/* Day Header */}
-        <div>
-          <Link
-            to="/dashboard"
-            style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-sm)', textDecoration: 'none' }}
-          >
-            ← Dashboard
-          </Link>
-          <h1 style={{
-            fontSize: 'var(--font-size-xl)',
-            fontWeight: 'var(--font-weight-bold)',
-            marginTop: 'var(--space-sm)',
-          }}>
-            Day {dayData.dayNumber}: {dayData.title}
-          </h1>
-          <span style={{
-            display: 'inline-block',
-            marginTop: 'var(--space-xs)',
-            padding: 'var(--space-xs) var(--space-sm)',
-            background: 'var(--color-surface)',
-            borderRadius: 'var(--radius-full)',
-            fontSize: 'var(--font-size-xs)',
-            color: statusInfo.color,
-          }}>
-            {statusInfo.label}
-          </span>
+      <div className="day-page">
+        {/* Back link */}
+        <Link to="/dashboard" className="day-back">← Dashboard</Link>
+
+        {/* Hero */}
+        <div className="day-hero">
+          <div className="day-hero-badges">
+            <span className="day-pill">DAY {dayData.dayNumber}</span>
+            <span className={`day-pill-status ${status.className}`}>{status.label}</span>
+          </div>
+          <h1 className="day-hero-title">{dayData.title}</h1>
+          <p className="day-hero-desc">{dayData.description}</p>
+          <div className="day-meta">
+            <span>⏱ ~2 hours</span>
+            <span>📊 Intermediate</span>
+          </div>
         </div>
 
-        {/* Task Description */}
-        <div style={{
-          padding: 'var(--space-md)',
-          background: 'var(--color-surface)',
-          borderRadius: 'var(--radius-md)',
-        }}>
-          <h2 style={{
-            fontSize: 'var(--font-size-md)',
-            fontWeight: 'var(--font-weight-semibold)',
-            marginBottom: 'var(--space-sm)',
-          }}>
-            Today&apos;s Task
-          </h2>
-          <p style={{ fontSize: 'var(--font-size-sm)', lineHeight: 'var(--line-height-relaxed)' }}>
-            {dayData.description}
-          </p>
+        {/* What You'll Build */}
+        <div className="day-card day-build">
+          <h2 className="day-section-title">What You&apos;ll Build</h2>
+          <ul className="day-build-list">
+            {buildItems.map((item, i) => (
+              <li key={i}>
+                <span className="day-build-icon">{item.icon}</span>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Proof Submission — show for today and missed days */}
-        {(dayData.status === 'today' || dayData.status === 'missed') && (
-          <ProofSubmission
-            dayNumber={dayData.dayNumber}
-            existingGithub={dayData.githubUrl}
-            existingLinkedin={dayData.linkedinUrl}
-            onSubmit={handleProofSubmit}
-          />
+        {/* Checklist / Goals */}
+        <div className="day-card day-checklist">
+          <h2 className="day-section-title">Goals</h2>
+          {checklist.map(item => (
+            <label key={item.id} className={`day-check-item ${item.checked ? 'checked' : ''}`}>
+              <input
+                type="checkbox"
+                checked={item.checked}
+                onChange={() => toggleCheck(item.id)}
+              />
+              <span>{item.text}</span>
+            </label>
+          ))}
+        </div>
+
+        {/* Resources */}
+        <div className="day-card">
+          <h2 className="day-section-title">Resources</h2>
+          <div className="day-resources-grid">
+            {resources.map((r, i) => (
+              <a key={i} href={r.url} className="day-resource-btn">
+                <span>{r.icon}</span>
+                <span>{r.label}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Proof of Work / Submission */}
+        {!submitted ? (
+          (dayData.status === 'today' || dayData.status === 'missed') && (
+            <form className="day-card day-proof" onSubmit={handleSubmit} noValidate>
+              <h2 className="day-section-title">Proof of Work</h2>
+
+              {/* GitHub section */}
+              <p className="day-proof-group-title">
+                <span>🔗</span> GitHub
+              </p>
+
+              <div className="day-proof-field">
+                <label>Repository URL</label>
+                <input
+                  type="url"
+                  className={`day-proof-input ${errors.githubUrl ? 'input-error' : ''}`}
+                  placeholder="https://github.com/you/repo"
+                  value={githubUrl}
+                  onChange={e => { setGithubUrl(e.target.value); setErrors(prev => ({ ...prev, githubUrl: '' })); }}
+                />
+                {errors.githubUrl && <p className="day-proof-error">{errors.githubUrl}</p>}
+              </div>
+
+              <div className="day-proof-field">
+                <label>Commit URL</label>
+                <input
+                  type="url"
+                  className={`day-proof-input ${errors.commitUrl ? 'input-error' : ''}`}
+                  placeholder="https://github.com/you/repo/commit/..."
+                  value={commitUrl}
+                  onChange={e => { setCommitUrl(e.target.value); setErrors(prev => ({ ...prev, commitUrl: '' })); }}
+                />
+                {errors.commitUrl && <p className="day-proof-error">{errors.commitUrl}</p>}
+              </div>
+
+              {/* LinkedIn section */}
+              <p className="day-proof-group-title">
+                <span>💼</span> LinkedIn
+              </p>
+
+              <div className="day-proof-field">
+                <label>Post URL</label>
+                <input
+                  type="url"
+                  className={`day-proof-input ${errors.linkedinUrl ? 'input-error' : ''}`}
+                  placeholder="https://linkedin.com/posts/..."
+                  value={linkedinUrl}
+                  onChange={e => { setLinkedinUrl(e.target.value); setErrors(prev => ({ ...prev, linkedinUrl: '' })); }}
+                />
+                {errors.linkedinUrl && <p className="day-proof-error">{errors.linkedinUrl}</p>}
+              </div>
+
+              <button type="submit" className="day-submit-btn">Submit Proof →</button>
+            </form>
+          )
+        ) : (
+          <div className="day-card day-success">
+            <div className="day-success-icon">🎉</div>
+            <h2>Proof Submitted!</h2>
+            <p>Great work completing Day {dayData.dayNumber}. Keep the streak alive!</p>
+            <div className="day-success-checks">
+              <div className="day-success-check">
+                <span className="check-icon">✓</span>
+                <span>GitHub proof received</span>
+              </div>
+              <div className="day-success-check">
+                <span className="check-icon">✓</span>
+                <span>LinkedIn proof received</span>
+              </div>
+              <div className="day-success-check">
+                <span className="check-icon">✓</span>
+                <span>Day {dayData.dayNumber} is complete</span>
+              </div>
+            </div>
+            <Link to="/dashboard" className="day-submit-btn" style={{ textDecoration: 'none' }}>
+              Back to Dashboard →
+            </Link>
+          </div>
         )}
 
-        {/* Completed proof links */}
+        {/* Completed proof — for already-completed days */}
         {dayData.status === 'completed' && (
-          <div style={{
-            padding: 'var(--space-md)',
-            background: 'var(--color-surface)',
-            borderRadius: 'var(--radius-md)',
-          }}>
-            <h2 style={{
-              fontSize: 'var(--font-size-md)',
-              fontWeight: 'var(--font-weight-semibold)',
-              marginBottom: 'var(--space-sm)',
-            }}>
-              Submitted Proof
-            </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)' }}>
-              <a
-                href={dayData.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--color-primary)', fontSize: 'var(--font-size-sm)' }}
-              >
-                🔗 GitHub: {dayData.githubUrl}
+          <div className="day-card day-proof">
+            <h2 className="day-section-title">Submitted Proof ✅</h2>
+            <div className="day-proof-links">
+              <a href={dayData.githubUrl || '#'} target="_blank" rel="noopener noreferrer" className="day-resource-btn">
+                <span>🔗</span>
+                <span>GitHub</span>
               </a>
-              <a
-                href={dayData.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: 'var(--color-primary)', fontSize: 'var(--font-size-sm)' }}
-              >
-                🔗 LinkedIn: {dayData.linkedinUrl}
+              <a href={dayData.linkedinUrl || '#'} target="_blank" rel="noopener noreferrer" className="day-resource-btn">
+                <span>🔗</span>
+                <span>LinkedIn</span>
               </a>
             </div>
           </div>
         )}
 
         {/* Day Navigation */}
-        <div style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          paddingTop: 'var(--space-sm)',
-        }}>
+        <div className="day-nav">
           {dayNum > 1 ? (
-            <Link
-              to={`/day/${dayNum - 1}`}
-              style={{ color: 'var(--color-primary)', fontSize: 'var(--font-size-sm)', textDecoration: 'none' }}
-            >
-              ← Day {dayNum - 1}
-            </Link>
+            <Link to={`/day/${dayNum - 1}`} className="day-nav-link">← Day {dayNum - 1}</Link>
           ) : <span />}
           {dayNum < 60 ? (
-            <Link
-              to={`/day/${dayNum + 1}`}
-              style={{ color: 'var(--color-primary)', fontSize: 'var(--font-size-sm)', textDecoration: 'none' }}
-            >
-              Day {dayNum + 1} →
-            </Link>
+            <Link to={`/day/${dayNum + 1}`} className="day-nav-link">Day {dayNum + 1} →</Link>
           ) : <span />}
         </div>
       </div>
